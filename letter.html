@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F0E5">
+<title>Before You Turn the Page ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #F7F0E5;
+  --paper: #EFE3D2;
+  --cherry: #A3163B;
+  --deep: #70132D;
+  --gold: #C6A66B;
+  --ink: #38252A;
+  --muted: #8B766A;
+  --white: #FFFCF6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(#a88f76 0.5px, transparent 0.7px);
+  background-size: 7px 7px;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 22px;
+}
+
+.letter {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  padding: 55px 36px;
+  text-align: center;
+  animation: appear 1.2s ease both;
+}
+
+.label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(43px, 10vw, 68px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
+  color: var(--deep);
+}
+
+.divider {
+  margin: 30px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--gold);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  height: 1px;
+  width: 65px;
+  background: var(--gold);
+  opacity: 0.65;
+}
+
+.divider span {
+  font-size: 16px;
+}
+
+.letter-content {
+  text-align: left;
+}
+
+.letter-content p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.85;
+  margin-bottom: 23px;
+  color: var(--ink);
+}
+
+.closing {
+  margin-top: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--deep);
+  font-style: italic;
+  font-size: 24px;
+  line-height: 1.6;
+}
+
+.heart {
+  color: var(--cherry);
+  font-size: 22px;
+  margin: 18px 0 35px;
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+.continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 25px;
+  border: 1px solid var(--gold);
+  color: var(--deep);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.35s ease;
+}
+
+.continue:hover {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: var(--cream);
+}
+
+.bottom-note {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  margin-top: 27px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@media (max-width: 480px) {
+  .letter {
+    padding: 35px 8px;
+  }
+
+  .letter-content p {
+    font-size: 20px;
+    line-height: 1.8;
+  }
+
+  .label {
+    letter-spacing: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+  <article class="letter">
+
+    <div class="label">A Letter For You</div>
+
+    <h1>Before You Turn<br>the Page</h1>
+
+    <div class="divider">
+      <span>♡</span>
+    </div>
+
+    <div class="letter-content">
+
+      <p>Before you go any further, I want you to take a moment.</p>
+
+      <p>Not because there's anything extraordinary waiting here, but because some things deserve to be seen slowly, without rushing past them.</p>
+
+      <p>Somewhere between ordinary days, little conversations, unexpected smiles, and moments we never knew would become memories, a small part of my world became a little more meaningful.</p>
+
+      <p>I don't know how to put every feeling into words, and perhaps I never will. Some things are simply too beautiful to fit entirely inside a sentence. But I wanted to gather a few of those moments here—not to make them perfect, but to remember them for what they were.</p>
+
+      <p>So, these pages are for the little things. The things that made us laugh, the words that stayed a little longer, the memories that quietly found their way into our hearts.</p>
+
+      <p>And if there's one thing I hope you feel while reading this, it's that even the smallest moments can become something beautiful when we look back at them.</p>
+
+      <p>Welcome to our little museum.</p>
+
+      <p>A place where time slows down for a while, memories find their place, and a few moments of our story are allowed to live a little longer.</p>
+
+    </div>
+
+    <div class="closing">
+      Whenever you're ready,<br>
+      turn the page.
+    </div>
+
+    <div class="heart">♡</div>
+
+    <a href="memories.html" class="continue">
+      Enter Our Memories <span>→</span>
+    </a>
+
+    <div class="bottom-note">
+      OUR LITTLE MUSEUM
+    </div>
+
+  </article>
+</main>
+
+</body>
+</html>

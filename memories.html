@@ -1,0 +1,1075 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F0E5">
+
+<title>A Thousand Little Pieces of Us</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory:#F7F0E5;
+  --cream:#EFE3D2;
+  --cherry:#A3163B;
+  --deep:#70132D;
+  --soft:#C45A70;
+  --gold:#C6A66B;
+  --dark-gold:#967447;
+  --ink:#38252A;
+  --muted:#8B766A;
+  --white:#FFFCF6;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  z-index:-1;
+  background-image:radial-gradient(#967447 .6px,transparent .8px);
+  background-size:8px 8px;
+}
+
+a {
+  color:inherit;
+}
+
+/* NAVIGATION */
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 20px;
+  background:rgba(255,252,246,.88);
+  border-bottom:1px solid #E5D7C3;
+}
+
+.brand {
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  color:var(--cherry);
+  font-weight:600;
+}
+
+.brand small {
+  display:block;
+  font-family:'DM Sans',sans-serif;
+  font-size:8px;
+  letter-spacing:3px;
+  color:var(--dark-gold);
+  margin-top:3px;
+  font-weight:400;
+}
+
+.nav-link {
+  text-decoration:none;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.nav-link:hover {
+  color:var(--cherry);
+}
+
+/* INTRODUCTION */
+
+.hero {
+  text-align:center;
+  padding:78px 23px 55px;
+  animation:fadeUp 1s ease both;
+}
+
+.eyebrow {
+  color:var(--dark-gold);
+  font-size:9px;
+  letter-spacing:4px;
+  line-height:1.8;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  max-width:550px;
+  margin:24px auto 0;
+  font-family:'Cormorant Garamond',serif;
+  color:var(--deep);
+  font-size:clamp(43px,11vw,70px);
+  line-height:.98;
+  font-weight:500;
+  font-style:italic;
+}
+
+.divider {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:28px auto;
+  color:var(--gold);
+}
+
+.divider::before,
+.divider::after {
+  content:"";
+  width:55px;
+  height:1px;
+  background:var(--gold);
+}
+
+.hero .poetic {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  line-height:1.6;
+  color:var(--cherry);
+  max-width:430px;
+  margin:0 auto 18px;
+}
+
+.hero .description {
+  max-width:430px;
+  margin:auto;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+/* SECTION HEADING */
+
+.collection-heading {
+  text-align:center;
+  padding:28px 20px 30px;
+}
+
+.collection-heading h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;
+  color:var(--cherry);
+  font-weight:500;
+  margin-top:8px;
+}
+
+.collection-heading p {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:8px;
+}
+
+/* GALLERY GRID */
+
+.gallery {
+  width:min(100% - 32px,850px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.memory-card {
+  min-width:0;
+  background:var(--white);
+  border:1px solid #E0CDAE;
+  padding:8px;
+  box-shadow:0 7px 22px rgba(80,38,43,.07);
+  cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+}
+
+.memory-card:active {
+  transform:scale(.985);
+}
+
+.memory-media {
+  position:relative;
+  width:100%;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:var(--cream);
+}
+
+.memory-media > img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* VIDEO COVER */
+
+.video-placeholder {
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:14px;
+  color:var(--gold);
+  background:radial-gradient(circle at center,#9D3150,#481322 85%);
+}
+
+.video-icon {
+  width:58px;
+  height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-left:4px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-size:20px;
+}
+
+.video-label {
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+/* MEMORY COVER */
+
+.memory-cover {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:10px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(198,166,107,.06) 0 1px,
+      transparent 1px 9px
+    ),
+    linear-gradient(145deg,#FFFAF1,#EDE0CB);
+  border:5px double var(--gold);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.cover-number {
+  font-family:'Cormorant Garamond',serif;
+  font-size:40px;
+  color:var(--cherry);
+}
+
+.cover-label {
+  font-size:8px;
+  letter-spacing:2px;
+  color:var(--dark-gold);
+  margin-top:10px;
+}
+
+.cover-heart {
+  font-size:20px;
+  color:var(--soft);
+  margin-top:15px;
+}
+
+.reveal-hint {
+  font-size:8px;
+  letter-spacing:1px;
+  color:var(--muted);
+  margin-top:14px;
+}
+
+.memory-card.revealed .memory-cover {
+  opacity:0;
+  transform:scale(1.08);
+  pointer-events:none;
+}
+
+/* MEMORY CAPTIONS */
+
+.memory-caption {
+  text-align:center;
+  padding:15px 4px 11px;
+}
+
+.memory-caption .number {
+  color:var(--dark-gold);
+  font-size:8px;
+  letter-spacing:2px;
+  margin-bottom:7px;
+}
+
+.memory-caption h3 {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--cherry);
+  font-size:21px;
+  font-weight:500;
+  line-height:1.15;
+}
+
+.memory-caption p {
+  color:var(--muted);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:15px;
+  line-height:1.4;
+  margin-top:7px;
+}
+
+/* GALLERY FOOTNOTE */
+
+.gallery-ending {
+  text-align:center;
+  padding:65px 24px 55px;
+}
+
+.gallery-ending p {
+  max-width:440px;
+  margin:auto;
+  color:var(--muted);
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  font-style:italic;
+  line-height:1.6;
+}
+
+.gallery-ending .heart {
+  color:var(--soft);
+  font-size:23px;
+  margin:22px 0;
+}
+
+.next-button {
+  display:inline-block;
+  padding:16px 25px;
+  background:var(--cherry);
+  border:1px solid var(--gold);
+  color:var(--white);
+  text-decoration:none;
+  font-size:9px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.next-button:hover {
+  background:var(--deep);
+}
+
+/* FOOTER */
+
+.footer {
+  margin:0 22px;
+  padding:30px 10px;
+  text-align:center;
+  border-top:1px solid #E2D1B7;
+}
+
+.footer h2 {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--cherry);
+  font-size:27px;
+  font-weight:500;
+}
+
+.footer p {
+  color:var(--muted);
+  font-size:8px;
+  letter-spacing:2px;
+  margin-top:12px;
+}
+
+/* FULL SCREEN VIEWER */
+
+#viewer {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(35,10,19,.97);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  overflow-y:auto;
+}
+
+#viewer.hidden {
+  display:none;
+}
+
+.viewer-inner {
+  width:100%;
+  max-width:650px;
+  text-align:center;
+  padding:25px 0;
+}
+
+#viewer-content {
+  max-height:58vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+#viewer-content img,
+#viewer-content video {
+  max-width:100%;
+  max-height:58vh;
+  object-fit:contain;
+  border:1px solid var(--gold);
+}
+
+#viewer-caption {
+  color:var(--white);
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  font-style:italic;
+  margin-top:19px;
+}
+
+#viewer-description {
+  max-width:440px;
+  margin:10px auto 0;
+  color:#E8D9CE;
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;
+  line-height:1.55;
+}
+
+.close-viewer {
+  position:fixed;
+  top:17px;
+  right:19px;
+  width:43px;
+  height:43px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--white);
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(22px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media(min-width:650px) {
+  .gallery {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:23px;
+  }
+
+  .hero {
+    padding-top:100px;
+  }
+}
+
+@media(max-width:380px) {
+  .gallery {
+    width:calc(100% - 20px);
+    gap:10px;
+  }
+
+  .memory-card {
+    padding:5px;
+  }
+
+  .memory-caption h3 {
+    font-size:18px;
+  }
+
+  .memory-caption p {
+    font-size:13px;
+  }
+
+  .cover-number {
+    font-size:32px;
+  }
+
+  .cover-label {
+    font-size:7px;
+    letter-spacing:1px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="topbar">
+  <div class="brand">
+    Our Little Museum
+    <small>EST. WITH LOVE</small>
+  </div>
+
+  <a class="nav-link" href="index.html">
+    HOME ♡
+  </a>
+</header>
+
+<!-- GALLERY INTRODUCTION -->
+
+<section class="hero">
+
+  <div class="eyebrow">
+    THE COLLECTION OF LITTLE MOMENTS
+  </div>
+
+  <h1>
+    A Thousand Little<br>
+    Pieces of Us
+  </h1>
+
+  <div class="divider">♡</div>
+
+  <p class="poetic">
+    Some moments pass in seconds,
+    yet find a way to stay in our hearts.
+  </p>
+
+  <p class="description">
+    Every picture holds a moment.
+    Every video holds a little piece of time.
+    Together, they preserve the little things
+    that made our days memorable.
+  </p>
+
+</section>
+
+<!-- COLLECTION HEADING -->
+
+<section class="collection-heading">
+
+  <div class="eyebrow">
+    THE MEMORY COLLECTION
+  </div>
+
+  <h2>
+    Little Pieces of Our World
+  </h2>
+
+  <p>
+    NINE MOMENTS · COUNTLESS FEELINGS
+  </p>
+
+</section>
+
+<!-- MEMORY GALLERY -->
+
+<main class="gallery" id="gallery">
+
+<!-- MEMORY 01 -->
+
+<article class="memory-card"
+data-type="image"
+data-src="images/hanoon1.jpg"
+data-title="A Little Eid Surprise"
+data-description="The first photograph I shared with you without limits. A little piece of my Eid, finding its way to you.">
+
+  <div class="memory-media">
+    <img src="images/hanoon1.jpg"
+    alt="Eid photograph"
+    loading="lazy">
+
+    <div class="memory-cover">
+      <span class="cover-number">01</span>
+      <span class="cover-label">A LITTLE MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">MEMORY NO. 01</div>
+    <h3>A Little Eid Surprise</h3>
+    <p>A little piece of Eid, shared with you.</p>
+  </div>
+</article>
+
+<!-- MEMORY 02 -->
+
+<article class="memory-card"
+data-type="image"
+data-src="images/hisha1.jpg"
+data-title="A Day That Brought Us Together"
+data-description="A school science fair, our NSS duties, and an unexpected amount of time spent together. A day that became more memorable than we expected.">
+
+  <div class="memory-media">
+    <img src="images/hisha1.jpg"
+    alt="Science fair day with classmates"
+    loading="lazy">
+
+    <div class="memory-cover">
+      <span class="cover-number">02</span>
+      <span class="cover-label">A LITTLE MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">MEMORY NO. 02</div>
+    <h3>A Day That Brought Us Together</h3>
+    <p>Some duties became unexpected memories.</p>
+  </div>
+</article>
+
+<!-- MEMORY 03 -->
+
+<article class="memory-card"
+data-type="image"
+data-src="images/hisha2.jpg"
+data-title="Smiles Between Our Duties"
+data-description="Somewhere between the responsibilities of the science fair, there were little moments of happiness worth remembering.">
+
+  <div class="memory-media">
+    <img src="images/hisha2.jpg"
+    alt="A cheerful selfie"
+    loading="lazy">
+
+    <div class="memory-cover">
+      <span class="cover-number">03</span>
+      <span class="cover-label">A LITTLE MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">MEMORY NO. 03</div>
+    <h3>Smiles Between Our Duties</h3>
+    <p>A little happiness in the middle of a busy day.</p>
+  </div>
+</article>
+
+<!-- MEMORY 04 -->
+
+<article class="memory-card"
+data-type="image"
+data-src="images/hisha3.jpg"
+data-title="The Faces of That Day"
+data-description="Friends, classmates, and the people who shared that science fair day. A collection of familiar faces from a day worth remembering.">
+
+  <div class="memory-media">
+    <img src="images/hisha3.jpg"
+    alt="Friends and classmates"
+    loading="lazy">
+
+    <div class="memory-cover">
+      <span class="cover-number">04</span>
+      <span class="cover-label">A LITTLE MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">MEMORY NO. 04</div>
+    <h3>The Faces of That Day</h3>
+    <p>Friends, familiar faces, and shared moments.</p>
+  </div>
+</article>
+
+<!-- MEMORY 05 -->
+
+<article class="memory-card"
+data-type="image"
+data-src="images/hisha4.jpg"
+data-title="A Little Escape to Remember"
+data-description="A family trip, a beautiful resort, and a little glimpse of the time she spent away from everyday routines.">
+
+  <div class="memory-media">
+    <img src="images/hisha4.jpg"
+    alt="Resort trip photograph"
+    loading="lazy">
+
+    <div class="memory-cover">
+      <span class="cover-number">05</span>
+      <span class="cover-label">A LITTLE MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">MEMORY NO. 05</div>
+    <h3>A Little Escape to Remember</h3>
+    <p>A beautiful moment from a family getaway.</p>
+  </div>
+</article>
+
+<!-- MEMORY 06 -->
+
+<article class="memory-card"
+data-type="image"
+data-src="images/hisha5.jpg"
+data-title="A Smile from Somewhere Beautiful"
+data-description="Another little glimpse from her family trip, captured in the warm evening light. Some photographs simply preserve a lovely moment.">
+
+  <div class="memory-media">
+    <img src="images/hisha5.jpg"
+    alt="Evening resort photograph"
+    loading="lazy">
+
+    <div class="memory-cover">
+      <span class="cover-number">06</span>
+      <span class="cover-label">A LITTLE MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">MEMORY NO. 06</div>
+    <h3>A Smile from Somewhere Beautiful</h3>
+    <p>A little warmth from a lovely evening.</p>
+  </div>
+</article>
+
+<!-- VIDEO 07 -->
+
+<article class="memory-card is-video"
+data-type="video"
+data-src="videos/hishavlog1.mp4"
+data-title="A Little Journey Through Time"
+data-description="A glimpse of her younger self, from around five or six years ago, sharing her day-to-day life through her own little vlog.">
+
+  <div class="memory-media">
+    <div class="video-placeholder">
+      <div class="video-icon">▶</div>
+      <span class="video-label">VIDEO MEMORY</span>
+    </div>
+
+    <div class="memory-cover">
+      <span class="cover-number">07</span>
+      <span class="cover-label">A MOVING MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">VIDEO NO. 07</div>
+    <h3>A Little Journey Through Time</h3>
+    <p>Little everyday adventures from years ago.</p>
+  </div>
+</article>
+
+<!-- VIDEO 08 -->
+
+<article class="memory-card is-video"
+data-type="video"
+data-src="videos/hishavlog2.mp4"
+data-title="A Day Away from the Ordinary"
+data-description="A little fit check, a beautiful resort, and moments from a family getaway. A glimpse of her trip through her own camera.">
+
+  <div class="memory-media">
+    <div class="video-placeholder">
+      <div class="video-icon">▶</div>
+      <span class="video-label">VIDEO MEMORY</span>
+    </div>
+
+    <div class="memory-cover">
+      <span class="cover-number">08</span>
+      <span class="cover-label">A MOVING MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">VIDEO NO. 08</div>
+    <h3>A Day Away from the Ordinary</h3>
+    <p>A family trip, a fit check, and a little adventure.</p>
+  </div>
+</article>
+
+<!-- VIDEO 09 -->
+
+<article class="memory-card is-video"
+data-type="video"
+data-src="videos/hishavlog3.mp4"
+data-title="Her Little Eid Story"
+data-description="Her Eid fit check in a dark-blue Pakistani churidar with a brown shawl and three rings. A little glimpse of her outfit and her Eid celebration.">
+
+  <div class="memory-media">
+    <div class="video-placeholder">
+      <div class="video-icon">▶</div>
+      <span class="video-label">VIDEO MEMORY</span>
+    </div>
+
+    <div class="memory-cover">
+      <span class="cover-number">09</span>
+      <span class="cover-label">A MOVING MEMORY</span>
+      <span class="cover-heart">♡</span>
+      <span class="reveal-hint">TAP TO REVEAL</span>
+    </div>
+  </div>
+
+  <div class="memory-caption">
+    <div class="number">VIDEO NO. 09</div>
+    <h3>Her Little Eid Story</h3>
+    <p>A special day, a beautiful outfit, and little details.</p>
+  </div>
+</article>
+
+</main>
+
+<!-- GALLERY ENDING -->
+
+<section class="gallery-ending">
+
+  <p>
+    And these are only fragments of a story
+    that means more than these pictures
+    could ever tell.
+  </p>
+
+  <div class="heart">♡</div>
+
+  <a href="story.html" class="next-button">
+    READ OUR STORY →
+  </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <h2>Our story, our little world.</h2>
+  <p>MADE WITH LOVE · JUST FOR US</p>
+</footer>
+
+<!-- FULL SCREEN VIEWER -->
+
+<section id="viewer" class="hidden">
+
+  <button
+    class="close-viewer"
+    id="close-viewer"
+    aria-label="Close viewer">
+    ×
+  </button>
+
+  <div class="viewer-inner">
+
+    <div id="viewer-content"></div>
+
+    <h2 id="viewer-caption"></h2>
+
+    <p id="viewer-description"></p>
+
+  </div>
+
+</section>
+
+<script>
+
+/* =========================
+   MEMORY CARD INTERACTIONS
+========================= */
+
+const memoryCards =
+document.querySelectorAll(".memory-card");
+
+const viewer =
+document.getElementById("viewer");
+
+const viewerContent =
+document.getElementById("viewer-content");
+
+const viewerCaption =
+document.getElementById("viewer-caption");
+
+const viewerDescription =
+document.getElementById("viewer-description");
+
+
+memoryCards.forEach((card) => {
+
+  card.addEventListener("click", () => {
+
+    /* FIRST TAP: REVEAL */
+
+    if (!card.classList.contains("revealed")) {
+
+      card.classList.add("revealed");
+
+      return;
+
+    }
+
+    /* SECOND TAP: OPEN VIEWER */
+
+    const type = card.dataset.type;
+    const src = card.dataset.src;
+    const title = card.dataset.title;
+    const description = card.dataset.description;
+
+    openViewer(type, src, title, description);
+
+  });
+
+});
+
+
+/* =========================
+   OPEN IMAGE OR VIDEO
+========================= */
+
+function openViewer(type, src, title, description) {
+
+  viewerContent.innerHTML = "";
+
+  viewerCaption.textContent = title;
+
+  viewerDescription.textContent = description;
+
+  if (type === "image") {
+
+    const image = document.createElement("img");
+
+    image.src = src;
+
+    image.alt = title;
+
+    viewerContent.appendChild(image);
+
+  }
+
+  else if (type === "video") {
+
+    const video = document.createElement("video");
+
+    video.src = src;
+
+    video.controls = true;
+
+    video.playsInline = true;
+
+    video.preload = "metadata";
+
+    viewerContent.appendChild(video);
+
+  }
+
+  viewer.classList.remove("hidden");
+
+  document.body.style.overflow = "hidden";
+
+}
+
+
+/* =========================
+   CLOSE VIEWER
+========================= */
+
+function closeViewer() {
+
+  const video =
+    viewerContent.querySelector("video");
+
+  if (video) {
+
+    video.pause();
+
+    video.removeAttribute("src");
+
+    video.load();
+
+  }
+
+  viewer.classList.add("hidden");
+
+  viewerContent.innerHTML = "";
+
+  viewerCaption.textContent = "";
+
+  viewerDescription.textContent = "";
+
+  document.body.style.overflow = "";
+
+}
+
+
+document
+.getElementById("close-viewer")
+.addEventListener("click", closeViewer);
+
+
+/* CLOSE WHEN TAPPING OUTSIDE */
+
+viewer.addEventListener("click", (event) => {
+
+  if (event.target === viewer) {
+
+    closeViewer();
+
+  }
+
+});
+
+
+/* ESCAPE KEY */
+
+document.addEventListener("keydown", (event) => {
+
+  if (
+    event.key === "Escape" &&
+    !viewer.classList.contains("hidden")
+  ) {
+
+    closeViewer();
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>

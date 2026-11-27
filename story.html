@@ -1,0 +1,907 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F7F0E5">
+
+<title>Our Story — Our Little Museum</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory:#F7F0E5;
+  --cream:#EFE3D2;
+  --cherry:#A3163B;
+  --deep:#70132D;
+  --soft:#C45A70;
+  --gold:#C6A66B;
+  --dark-gold:#967447;
+  --ink:#38252A;
+  --muted:#8B766A;
+  --white:#FFFCF6;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  z-index:-1;
+  background-image:radial-gradient(#967447 .6px,transparent .8px);
+  background-size:8px 8px;
+}
+
+/* NAVIGATION */
+
+.topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:17px 20px;
+  background:rgba(255,252,246,.9);
+  border-bottom:1px solid #E5D7C3;
+}
+
+.brand {
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  color:var(--cherry);
+  font-weight:600;
+}
+
+.brand small {
+  display:block;
+  font-family:'DM Sans',sans-serif;
+  font-size:8px;
+  letter-spacing:3px;
+  color:var(--dark-gold);
+  margin-top:3px;
+  font-weight:400;
+}
+
+.nav-link {
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+  text-decoration:none;
+}
+
+/* INTRO */
+
+.hero {
+  text-align:center;
+  padding:75px 24px 55px;
+  animation:fadeUp 1s ease both;
+}
+
+.eyebrow {
+  color:var(--dark-gold);
+  font-size:9px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(49px,12vw,76px);
+  font-style:italic;
+  font-weight:500;
+  color:var(--deep);
+  line-height:.95;
+  margin-top:23px;
+}
+
+.divider {
+  color:var(--gold);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:28px auto;
+}
+
+.divider::before,
+.divider::after {
+  content:"";
+  height:1px;
+  width:55px;
+  background:var(--gold);
+}
+
+.hero p {
+  max-width:390px;
+  margin:auto;
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-style:italic;
+  line-height:1.65;
+  color:var(--muted);
+}
+
+/* STORY INTRO */
+
+.story-intro {
+  max-width:650px;
+  padding:0 27px;
+  margin:15px auto 55px;
+  text-align:center;
+}
+
+.story-intro p {
+  font-size:13px;
+  line-height:2;
+  color:var(--muted);
+}
+
+/* CHAPTERS */
+
+.story-container {
+  width:min(100% - 38px,680px);
+  margin:auto;
+}
+
+.chapter {
+  position:relative;
+  margin-bottom:35px;
+  padding:30px 26px;
+  background:var(--white);
+  border:1px solid #E7D9C4;
+  box-shadow:0 7px 24px rgba(80,38,43,.045);
+  animation:fadeUp .8s ease both;
+}
+
+.chapter:nth-child(even) {
+  background:#F1E7D9;
+}
+
+.chapter-number {
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--dark-gold);
+  text-transform:uppercase;
+}
+
+.chapter h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(29px,7vw,39px);
+  line-height:1.08;
+  color:var(--cherry);
+  font-weight:500;
+  margin:14px 0 8px;
+}
+
+.chapter-date {
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:22px;
+}
+
+.chapter-divider {
+  width:48px;
+  height:1px;
+  background:var(--gold);
+  margin-bottom:22px;
+}
+
+.chapter p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  line-height:1.8;
+  color:var(--ink);
+  margin-bottom:17px;
+}
+
+.chapter p:last-child {
+  margin-bottom:0;
+}
+
+.chapter .highlight {
+  color:var(--deep);
+  font-style:italic;
+}
+
+/* FINAL STORY CHAPTER */
+
+.final-chapter {
+  text-align:center;
+  padding:48px 27px;
+  background:var(--deep);
+  border:1px solid var(--gold);
+  margin:65px auto;
+  box-shadow:0 12px 35px rgba(80,20,35,.12);
+}
+
+.final-chapter .chapter-number {
+  color:var(--gold);
+}
+
+.final-chapter h2 {
+  color:var(--ivory);
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(34px,8vw,48px);
+  font-style:italic;
+  font-weight:400;
+  line-height:1.05;
+  margin:22px 0;
+}
+
+.final-chapter .chapter-divider {
+  background:var(--gold);
+  margin:25px auto;
+}
+
+.final-chapter p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.85;
+  color:#F0E2D7;
+  margin-bottom:20px;
+}
+
+.final-chapter .last-line {
+  color:#E8C994;
+  font-size:24px;
+  font-style:italic;
+  margin-top:28px;
+}
+
+/* ENDING */
+
+.story-ending {
+  text-align:center;
+  padding:35px 25px 75px;
+}
+
+.story-ending p {
+  max-width:420px;
+  margin:auto;
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;
+  font-style:italic;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+.heart {
+  color:var(--soft);
+  font-size:23px;
+  margin:23px;
+}
+
+.next-button {
+  display:inline-block;
+  padding:16px 25px;
+  background:var(--cherry);
+  border:1px solid var(--gold);
+  color:var(--white);
+  text-decoration:none;
+  font-size:9px;
+  letter-spacing:2px;
+  transition:.3s;
+}
+
+.next-button:hover {
+  background:var(--deep);
+}
+
+/* FOOTER */
+
+.footer {
+  border-top:1px solid #E2D1B7;
+  margin:0 22px;
+  padding:30px 10px;
+  text-align:center;
+}
+
+.footer h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:27px;
+  font-weight:500;
+  color:var(--cherry);
+}
+
+.footer p {
+  font-size:8px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-top:12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(min-width:700px) {
+  .chapter {
+    padding:42px 48px;
+  }
+}
+
+@media(max-width:380px) {
+  .chapter {
+    padding:25px 19px;
+  }
+
+  .chapter p {
+    font-size:19px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    Our Little Museum
+    <small>EST. WITH LOVE</small>
+  </div>
+
+  <a href="memories.html" class="nav-link">
+    MEMORIES ♡
+  </a>
+</header>
+
+<!-- STORY INTRODUCTION -->
+
+<section class="hero">
+
+  <div class="eyebrow">
+    A COLLECTION OF LITTLE CHAPTERS
+  </div>
+
+  <h1>Our Story</h1>
+
+  <div class="divider">♡</div>
+
+  <p>
+    Every story has a beginning.
+    Ours began in ways neither of us
+    could have imagined.
+  </p>
+
+</section>
+
+<section class="story-intro">
+  <p>
+    Some stories begin with a grand moment.
+    Others begin quietly, through ordinary days,
+    familiar faces, unexpected conversations,
+    and little moments that slowly become important.
+  </p>
+  <p style="margin-top:15px">
+    This is a collection of how our little story
+    found its beginning, one chapter at a time.
+  </p>
+</section>
+
+<main class="story-container">
+
+<!-- CHAPTER 01 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 01</div>
+
+  <h2>Before We Knew</h2>
+
+  <div class="chapter-date">THE EARLY DAYS · EIGHTH GRADE</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    We had known each other since eighth grade.
+    Back then, she was simply a classmate.
+    There was no extraordinary beginning,
+    no special confession, and no idea
+    of what the future might hold.
+  </p>
+
+  <p>
+    From my side, everything felt ordinary.
+    I had no idea that somewhere along the way,
+    she had started developing feelings
+    she quietly kept to herself.
+  </p>
+</article>
+
+<!-- CHAPTER 02 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 02</div>
+
+  <h2>The Feelings That Stayed Quiet</h2>
+
+  <div class="chapter-date">NINTH GRADE</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    When our classes separated in ninth grade,
+    things changed for her.
+    She began to realise that what she felt
+    was more than an ordinary passing interest.
+  </p>
+
+  <p>
+    Yet she kept those feelings to herself.
+    No announcement, no confession,
+    just something quietly carried
+    through the days.
+  </p>
+</article>
+
+<!-- CHAPTER 03 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 03</div>
+
+  <h2>A Secret Shared</h2>
+
+  <div class="chapter-date">AUGUST 2025 · APPROXIMATELY</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    Around August of tenth grade,
+    she finally told her best friend
+    about the feelings she had been keeping
+    to herself.
+  </p>
+
+  <p>
+    Her friend kept the secret.
+    At that point, I still knew nothing
+    about the little story that was quietly
+    taking shape.
+  </p>
+</article>
+
+<!-- CHAPTER 04 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 04</div>
+
+  <h2>The Unexpected Beginning</h2>
+
+  <div class="chapter-date">DECEMBER 2025</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    In December, her best friend contacted me
+    through Instagram.
+    She asked whether I remembered Hisha Zarin
+    from eighth grade.
+  </p>
+
+  <p>
+    Then came the unexpected part:
+    she told me that Hisha liked me.
+  </p>
+
+  <p>
+    I wasn't ready to enter a relationship.
+    I worried about whether it would work
+    and whether things might become difficult.
+    I stayed quiet and asked for some time.
+  </p>
+
+  <p>
+    After two days, I asked to see Hisha's photograph.
+    Eventually, I agreed.
+    And somehow, a story that neither of us
+    had planned began finding its way forward.
+  </p>
+
+  <p class="highlight">
+    Apparently, December 28 gets the credit
+    for our beginning, although a couple of days
+    might still be arguing for the title. 😂❤️
+  </p>
+</article>
+
+<!-- CHAPTER 05 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 05</div>
+
+  <h2>The First Hello</h2>
+
+  <div class="chapter-date">JANUARY 2, 2026</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    January 2 was the day Hisha first messaged me
+    directly.
+    She introduced herself and explained that
+    exams were approaching and that her phone
+    access was limited.
+  </p>
+
+  <p>
+    She told me she might not be able
+    to message regularly.
+    I simply said it was okay
+    and that she could message whenever possible.
+  </p>
+
+  <p class="highlight">
+    It was a small hello, but it was the beginning
+    of something that would soon become part
+    of our everyday routine.
+  </p>
+</article>
+
+<!-- CHAPTER 06 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 06</div>
+
+  <h2>When Conversations Became a Habit</h2>
+
+  <div class="chapter-date">JANUARY 8, 2026</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    Regular conversations began on January 8.
+    At first, we were a little shy and formal.
+    We didn't immediately know how to talk
+    as comfortably as we eventually would.
+  </p>
+
+  <p>
+    Since her phone was shared with her sister,
+    I couldn't always start a conversation.
+    Most days, Hisha was the one who initiated.
+  </p>
+
+  <p>
+    I would find myself checking my phone,
+    waiting for a message.
+    Gradually, our conversations became
+    a familiar part of the day.
+  </p>
+
+  <p>
+    We talked about school, studies,
+    everyday happenings, secrets,
+    and all sorts of little things.
+    It was never just one topic.
+  </p>
+
+  <p class="highlight">
+    Sometimes, getting closer doesn't require
+    extraordinary moments. Sometimes,
+    it just takes two people who never seem
+    to run out of things to talk about.
+  </p>
+</article>
+
+<!-- CHAPTER 07 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 07</div>
+
+  <h2>When Feelings Found Their Words</h2>
+
+  <div class="chapter-date">THE LITTLE THINGS THAT GREW</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    Slowly, our conversations became more affectionate.
+    Hisha was the one who started expressing
+    those feelings openly.
+    Nicknames, compliments, and little expressions
+    of care gradually became part of our messages.
+  </p>
+
+  <p>
+    One day, she asked what people at home
+    called me.
+    I told her it was Annu.
+    She started calling me that,
+    and I immediately liked it.
+  </p>
+
+  <p>
+    I gradually began returning the affection.
+    We started asking about each other's days,
+    whether we had eaten,
+    and whether everything was okay.
+  </p>
+
+  <p>
+    We also shared little dreams:
+    travelling together, exploring new places,
+    cooking together, and imagining
+    the simple things we might enjoy.
+  </p>
+
+  <p>
+    And then there was our goodnight tradition.
+    It started on the very first day
+    and continued without a break.
+  </p>
+
+  <p class="highlight">
+    Sometimes a simple goodnight becomes
+    something special, not because of the words,
+    but because two people keep choosing
+    to share it every day.
+  </p>
+</article>
+
+<!-- CHAPTER 08 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 08</div>
+
+  <h2>Brave Behind the Screens, Shy in Person</h2>
+
+  <div class="chapter-date">THE LITTLE SCHOOL MOMENTS</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    Behind the screens, we had a thousand
+    things to say.
+    In person, things were different.
+    We still didn't really talk directly at school.
+  </p>
+
+  <p>
+    Sometimes there would be a little eye contact.
+    One or two seconds, perhaps,
+    and occasionally a little longer.
+    Then we would simply act as though
+    nothing had happened.
+  </p>
+
+  <p>
+    Smiles were rare enough to feel like
+    special little events.
+    We could talk comfortably through messages,
+    yet a simple glance in person
+    could make everything feel different.
+  </p>
+
+  <p class="highlight">
+    Behind the screens, we had a thousand
+    things to say. In person,
+    sometimes a two-second glance said everything.
+  </p>
+</article>
+
+<!-- CHAPTER 09 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 09</div>
+
+  <h2>A Day Made of Little Surprises</h2>
+
+  <div class="chapter-date">VALENTINE'S DAY · FEBRUARY 2026</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    For Valentine's Day, I wanted to create
+    something different.
+    Instead of choosing an ordinary gift,
+    I made a little website for Hisha.
+  </p>
+
+  <p>
+    It had a greeting, a live day counter,
+    messages, and a collection of memories.
+    I also included a prayer asking Allah
+    to keep her happy, protect her heart,
+    guide her, and bless her life.
+  </p>
+
+  <p>
+    There were little memories too:
+    the day our regular conversations began,
+    the first smile, and the moment
+    she told me she had prayed for both of us.
+  </p>
+
+  <p>
+    But one sentence she had once told me
+    stayed especially close to my heart:
+  </p>
+
+  <p class="highlight">
+    "Whenever I close my eyes, your face comes
+    into my mind... while sleeping, while praying —
+    every time."
+  </p>
+
+  <p>
+    I don't remember her exact reaction to the website,
+    but she expressed that she hadn't expected
+    something like that from me
+    and that she really loved it.
+  </p>
+</article>
+
+<!-- CONTINUATION OF CHAPTER 09 -->
+
+<article class="chapter">
+  <div class="chapter-number">CHAPTER 09 · CONTINUED</div>
+
+  <h2>When We Had to Pause</h2>
+
+  <div class="chapter-date">LATE APRIL 2026 · APPROXIMATELY</div>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    Later, around the time of her birthday,
+    something unexpected happened.
+    During an ordinary conversation,
+    Hisha expressed a concern that had been
+    weighing on her mind.
+  </p>
+
+  <p>
+    She was worried about whether our relationship
+    was right in the eyes of Allah.
+    She suggested that we stop being in a relationship
+    and remain best friends instead.
+    She even worried that I might be angry with her.
+  </p>
+
+  <p>
+    I agreed.
+    I felt that respecting our faith
+    was more important than holding on
+    to a relationship at any cost.
+  </p>
+
+  <p>
+    The affectionate words and nicknames stopped.
+    For more than two weeks,
+    our conversations became occasional
+    and more like those between friends.
+  </p>
+
+  <p>
+    Then Hisha reached out again.
+    She told me that she couldn't pass a day
+    without messaging me and that the time apart
+    had made her realise how much
+    she missed our conversations.
+  </p>
+
+  <p>
+    At first, I tried to convince myself
+    to maintain the decision we had made.
+    But I found it difficult too.
+  </p>
+
+  <p>
+    We soon began talking like before.
+    The affection, nicknames, and familiar
+    conversations returned almost immediately.
+  </p>
+
+  <p class="highlight">
+    Sometimes a pause makes us understand
+    how much meaning the little things
+    have quietly gathered.
+  </p>
+</article>
+
+<!-- FINAL CHAPTER -->
+
+<section class="final-chapter">
+
+  <div class="chapter-number">
+    THE LAST CHAPTER
+  </div>
+
+  <h2>Some Stories Leave Something Behind</h2>
+
+  <div class="chapter-divider"></div>
+
+  <p>
+    Not every story needs a perfect ending
+    to have meant something beautiful.
+  </p>
+
+  <p>
+    Some moments become precious simply
+    because they happened.
+    Some conversations remain memorable
+    because of how they made an ordinary day feel.
+  </p>
+
+  <p>
+    Perhaps the most beautiful part
+    isn't whether every chapter went exactly
+    as we imagined.
+    Perhaps it is that these little moments
+    happened at all.
+  </p>
+
+  <p>
+    These pages cannot hold every feeling,
+    every conversation, or every little detail.
+    But they can preserve a few moments
+    that deserve to be remembered.
+  </p>
+
+  <p class="last-line">
+    And these memories will always
+    be a part of this story. ♡
+  </p>
+
+</section>
+
+</main>
+
+<!-- STORY ENDING -->
+
+<section class="story-ending">
+
+  <p>
+    Some chapters are written in words.
+    Others are remembered in little moments.
+  </p>
+
+  <div class="heart">♡</div>
+
+  <a href="anniversary.html" class="next-button">
+    CONTINUE TO YOUR LETTER →
+  </a>
+
+</section>
+
+<footer class="footer">
+  <h2>Our story, our little world.</h2>
+  <p>MADE WITH LOVE · JUST FOR US</p>
+</footer>
+
+</body>
+</html>

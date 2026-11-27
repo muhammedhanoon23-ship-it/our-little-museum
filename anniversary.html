@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary, Hisha ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ivory: #F7F0E5;
+  --paper: #FFFCF6;
+  --cream: #EFE3D2;
+  --cherry: #A3163B;
+  --deep: #70132D;
+  --soft: #C45A70;
+  --gold: #C6A66B;
+  --dark-gold: #967447;
+  --ink: #38252A;
+  --muted: #8B766A;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle paper texture */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image: radial-gradient(#C6A66B 0.65px, transparent 0.65px);
+  background-size: 13px 13px;
+}
+
+/* Navigation */
+
+.topbar {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 252, 246, 0.96);
+  border-bottom: 1px solid rgba(198, 166, 107, 0.35);
+  padding: 22px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(23px, 5vw, 34px);
+  font-weight: 600;
+  color: var(--cherry);
+  text-decoration: none;
+}
+
+.brand small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--dark-gold);
+  margin-top: 2px;
+}
+
+.nav-link {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+/* Main layout */
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 65px 20px 30px;
+}
+
+.letter-container {
+  max-width: 760px;
+  margin: 0 auto;
+  animation: appear 1.2s ease both;
+}
+
+/* Heading */
+
+.eyebrow {
+  text-align: center;
+  color: var(--dark-gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(43px, 10vw, 76px);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--deep);
+  text-align: center;
+  line-height: 1.05;
+}
+
+.heading-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  margin: 32px auto 48px;
+}
+
+.heading-divider span {
+  display: block;
+  width: 75px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.heading-divider b {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+/* Letter paper */
+
+.letter-paper {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid rgba(198, 166, 107, 0.38);
+  padding: clamp(27px, 7vw, 65px);
+  box-shadow: 0 12px 40px rgba(56, 37, 42, 0.045);
+}
+
+.paper-top {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.paper-top span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--dark-gold);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.paper-top h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(29px, 6vw, 43px);
+  font-weight: 500;
+  color: var(--cherry);
+}
+
+.paper-rule {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 23px auto 0;
+}
+
+/* Letter text */
+
+.letter-content {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(21px, 4.7vw, 27px);
+  line-height: 1.75;
+  font-weight: 400;
+  color: #49363A;
+}
+
+.letter-content p {
+  margin-bottom: 25px;
+}
+
+.letter-content .opening {
+  font-size: clamp(25px, 5.3vw, 32px);
+  color: var(--deep);
+  font-weight: 500;
+}
+
+.letter-content .highlight {
+  color: var(--cherry);
+  font-style: italic;
+}
+
+.letter-content .blessing {
+  color: var(--dark-gold);
+  font-style: italic;
+}
+
+/* Signature */
+
+.signature-area {
+  margin-top: 55px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(198, 166, 107, 0.4);
+  text-align: right;
+}
+
+.signature-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 37px;
+  font-style: italic;
+  color: var(--cherry);
+}
+
+/* Closing decoration */
+
+.closing {
+  text-align: center;
+  padding: 75px 15px 55px;
+}
+
+.closing p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 5vw, 29px);
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.closing .heart {
+  display: block;
+  color: var(--soft);
+  font-size: 30px;
+  margin-top: 25px;
+}
+
+/* Next page button */
+
+.next-section {
+  text-align: center;
+  padding: 5px 15px 85px;
+}
+
+.next-button {
+  display: inline-block;
+  padding: 20px 35px;
+  background: var(--cherry);
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border: 1px solid var(--cherry);
+  transition: 0.3s ease;
+}
+
+.next-button:hover {
+  background: var(--deep);
+  border-color: var(--deep);
+  transform: translateY(-3px);
+}
+
+/* Footer */
+
+footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(198, 166, 107, 0.4);
+  margin: 0 5%;
+  padding: 32px 10px 38px;
+  text-align: center;
+}
+
+footer h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(25px, 6vw, 35px);
+  font-weight: 500;
+  color: var(--cherry);
+  margin-bottom: 12px;
+}
+
+footer p {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* Animation */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding-top: 48px;
+  }
+
+  .letter-paper {
+    padding: 27px 23px;
+  }
+
+  .heading-divider {
+    margin-bottom: 36px;
+  }
+
+  .letter-content p {
+    margin-bottom: 21px;
+  }
+
+  .signature-area {
+    margin-top: 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    Our Little Museum
+    <small>EST. WITH LOVE</small>
+  </a>
+
+  <a href="story.html" class="nav-link">OUR STORY ♡</a>
+</header>
+
+<main>
+
+  <section class="letter-container">
+
+    <p class="eyebrow">A little celebration of us</p>
+
+    <h1>Happy Anniversary,<br>Hisha. ♡</h1>
+
+    <div class="heading-divider">
+      <span></span>
+      <b>♡</b>
+      <span></span>
+    </div>
+
+    <article class="letter-paper">
+
+      <div class="paper-top">
+        <span>A letter from Annu</span>
+        <h2>To Someone Special</h2>
+        <div class="paper-rule"></div>
+      </div>
+
+      <div class="letter-content">
+
+        <p class="opening">
+          Happy Anniversary, Hisha. ❤️
+        </p>
+
+        <p>
+          If someone had told me back then that an ordinary classmate would become someone whose messages I look forward to, whose words could brighten an ordinary day, and whose presence would quietly become part of my everyday life, I probably wouldn't have imagined it.
+        </p>
+
+        <p>
+          Yet here we are.
+        </p>
+
+        <p>
+          Looking back, it isn't just the big moments I remember. It's the little conversations, the random things we talked about, the laughter, the nicknames, the goodnights, and all those ordinary moments that somehow became special without us even noticing.
+        </p>
+
+        <p>
+          I don't think a collection of photographs or words could ever fully explain what these memories mean to me. But I wanted to make something that would remind you that those little moments were never insignificant.
+        </p>
+
+        <p>
+          Thank you for the conversations, for the smiles, for the kindness, for the laughter, and for being a part of these memories.
+        </p>
+
+        <p>
+          I hope life brings you beautiful things. I hope your dreams find their way into reality, your days are filled with peace, your heart finds reasons to smile, and you never lose the wonderful parts of yourself that make you who you are.
+        </p>
+
+        <p class="blessing">
+          May Allah protect you, guide you towards everything good, grant you happiness, ease your worries, and bless your future with peace and goodness. May He guide us both towards what is right and best for us.
+        </p>
+
+        <p>
+          Whatever tomorrow holds, I'm genuinely grateful that these moments became a part of my life. Some memories don't need to be extraordinary to be precious. Sometimes, the simplest moments become the ones we remember the most.
+        </p>
+
+        <p class="highlight">
+          And these moments? I'll always look back at them with a smile.
+        </p>
+
+        <p class="opening">
+          Happy Anniversary. ❤️
+        </p>
+
+      </div>
+
+      <div class="signature-area">
+        <p class="signature-note">With love,</p>
+        <p class="signature">Annu ♡</p>
+      </div>
+
+    </article>
+
+  </section>
+
+  <section class="closing">
+    <p>
+      Some moments are written in time.<br>
+      Others are kept quietly in the heart.
+    </p>
+    <span class="heart">♡</span>
+  </section>
+
+  <section class="next-section">
+    <a href="goodbye.html" class="next-button">
+      Turn to the final page →
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <h3>Our story, our little world.</h3>
+  <p>Made with love, just for us</p>
+</footer>
+
+</body>
+</html>
